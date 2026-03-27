@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brian Wayne Portfolio</title>
+
+<!-- TECH FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+
+<!-- ICONS -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Orbitron',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+color:white;
+overflow-x:hidden;
+width: 500PX;
+
+height: 100%;
+}
+
+/* VIDEO BACKGROUND */
+.video-bg{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:-2;
+}
+
+.overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.75);
+z-index:-1;
+}
+
+/* HEADER */
+header{
+display:flex;
+
+align-items:center;
+padding:15px 30px;
+position:fixed;
+width:400PX;
+top:0;
+background:rgba(0,0,0,0.5);
+backdrop-filter:blur(10px);
+z-index:1000;
+
+}
+
+.logo{
+width:100px;
+height:45px;
+border:none;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+.logo img{
+    width: 50PX;
+    height: 50PX;
+    border-radius: 50%;
+    border:white 3px solid;
+
+
+}
+header h1{
+font-size:25px;
+font-weight: 50px;
+font-family: 'Orbitron', sans-serif;
+
+
+}
+
+
+.menu-btn{
+font-size:24px;
+cursor:pointer;
+margin-left: 20px;
+}
+
+/* SIDEBAR */
+.sidebar{
+position:fixed;
+top:0;
+right:-280px;
+width:280px;
+height:100%;
+background:#111;
+padding-top:100px;
+transition:0.5s;
+z-index:2000;
+}
+
+.sidebar a{
+display:block;
+padding:20px;
+color:white;
+text-decoration:none;
+transition:0.3s;
+}
+
+.sidebar a:hover{
+background:#333;
+}
+
+.sidebar.active{
+right:0;
+}
+
+/* SECTIONS */
+section{
+min-height:500px;
+padding:110px 20px;
+position:absolute;
+width:100%;
+top:0;
+left:100%;
+transition:0.8s;
+}
+
+section.active{
+left:0;
+}
+
+#home{ left:0; }
+
+/* SLIDER */
+.slider{
+width:90%;
+height:500px;
+position:relative;
+overflow:hidden;
+border-radius:15px;
+margin-left:0px;
+}
+
+.slide{
+position:absolute;
+width:80%;
+height:100%;
+opacity:0;
+transition:1s;
+}
+
+.slide img{
+width:650px;
+height:600px;
+object-fit:cover;
+border-radius:15px;
+}
+
+.slide.active{
+opacity:1;
+}
+
+/* DOTS */
+.dots{
+text-align:center;
+margin:15px;
+}
+
+.dots span{
+height:12px;
+width:12px;
+margin:0 5px;
+display:inline-block;
+background:white;
+border-radius:50%;
+cursor:pointer;
+transition:0.3s;
+}
+
+.dots .active{
+background:#00f2ff;
+}
+
+/* TITLE */
+.title{
+text-align:center;
+font-size:18px;
+margin-top:20px;
+}
+
+#typing{
+color:#00f2ff;
+}
+
+/* BUTTON */
+.btn{
+display:block;
+margin:20px auto;
+padding:12px 35px;
+border:none;
+border-radius:30px;
+background:#00f2ff;
+color:black;
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 0 20px #00f2ff;
+transition:0.4s;
+}
+
+.btn:hover{
+background:#ff00cc;
+box-shadow:0 0 30px #ff00cc;
+}
+
+/* GALLERY */
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:15px;
+margin-top:40px;
+}
+
+.gallery-item{
+position:relative;
+overflow:hidden;
+}
+
+.gallery-item img{
+width:100%;
+height:180px;
+border-radius: 10px;
+object-fit:cover;
+transition:0.5s;
+}
+
+.overlay-text{
+position:absolute;
+bottom:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+display:flex;
+align-items:center;
+justify-content:center;
+opacity:0;
+transform:translateY(100%);
+transition:0.5s;
+}
+
+.gallery-item:hover .overlay-text{
+opacity:1;
+transform:translateY(0);
+}
+
+/* CONTACT FORM */
+
+.contact-form{
+max-width:450px;
+margin:auto;
+padding:35px;
+border:6px solid;
+
+border-image:linear-gradient(45deg,cyan,magenta) 30 round;
+border-radius:15px;
+animation:glow 3s infinite alternate;
+box-shadow:0 0 25px rgba(0,255,255,0.5);
+background:rgba(0,0,0,0.6);
+height: 500px;
+}
+
+@keyframes glow{
+0%{border-image:linear-gradient(45deg,cyan,magenta) 1;}
+100%{border-image:linear-gradient(45deg,yellow,red) 1;}
+}
+
+.contact-form input{
+    border-radius: 15px;
+    width: 100%;
+    height: 50px;
+}
+.contact-form textarea{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:none;
+border-radius:15px;
+outline:none;
+}
+
+/* SOCIAL ICONS */
+.social-icons{
+text-align:center;
+margin-top:20px;
+}
+.social-icons{
+    background-color:gray ;
+}
+
+.social-icons a{
+display:inline-block;
+width:50px;
+height:50px;
+line-height:50px;
+border-radius:50%;
+background:white;
+color:black;
+margin:10px;
+transition:0.4s;
+}
+
+.social-icons a:hover{
+width:100px;
+border-radius:30px;
+background-color: #00f2ff;
+}
+.con{
+    background-color: gray;
+    border-radius: 15px;
+}
+
+/* PHONE */
+.phone{
+position:fixed;
+bottom:20px;
+right:20px;
+width:60px;
+height:60px;
+background:#00f2ff;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+color:black;
+font-size:22px;
+cursor:pointer;
+}
+
+/* SERVICES */
+.all{
+    background-color: gray;
+    height: 100%;
+    width: 100%;
+    border-radius: 15px;
+}
+.sc{
+    background-color: gray;
+    border-radius: 15px;
+}
+
+.services{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:15px;
+margin-top:30px;
+background-color: gray;
+border-radius: 15px;
+
+}
+
+.service-item{
+text-align:center;
+}
+
+.service-item img{
+width:100%;
+height:180px;
+object-fit:cover;
+border-radius: 10px;
+}
+
+@media(max-width:600px){
+.slider{ height:200px; }
+.title{ font-size:15px; }
+}
+.me{
+    background-color: gray;
+    border-radius: 15px;
+}
+.me img{
+    width: 200px;
+    height: 200px;
+    margin-left: auto;
+    border-radius: 15px;
+}
+.footer{
+    background-color: gray;
+    height: 50px;
+    width: 100%;
+    padding: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<video autoplay muted loop class="video-bg">
+<source src="3129977-uhd_3840_2160_30fps.mp4" type="video/mp4">
+</video>
+<div class="overlay"></div>
+
+<header>
+<div class="logo">
+    <img src="Vote for change campaign poster_1.png">
+    
+</div>
+<h1>WAYNE PORTFOLIO</h1>
+<div class="menu-btn" onclick="toggleMenu()">
+<i class="fas fa-bars"></i>
+</div>
+</header>
+
+<div class="sidebar" id="sidebar">
+<a onclick="showPage('home')">Home</a>
+<a onclick="showPage('about')">About</a>
+<a onclick="showPage('services')">Services</a>
+<a onclick="showPage('contact')">Contact</a>
+</div>
+
+<!-- HOME -->
+<section id="home" class="active">
+
+<div class="slider">
+<div class="slide active"><img src="Master Display Fonts in Typography Poster Design.jpeg" width="500px" height="500px"></div>
+<div class="slide"><img src="9ddce608f1350b327d38a3311de51ee5.jpg"></div>
+<div class="slide"><img src="68aa613db13accf414562a2ec1fd72d7.jpg"></div>
+<div class="slide"><img src="Flyer Design.jpeg"></div>
+</div>
+
+<div class="dots">
+<span onclick="currentSlide(0)" class="active"></span>
+<span onclick="currentSlide(1)"></span>
+<span onclick="currentSlide(2)"></span>
+<span onclick="currentSlide(3)"></span>
+</div>
+
+<div class="title">
+I OFFER: <span id="typing"></span>
+</div>
+
+<button class="btn" onclick="showPage('services')">VIEW PROJECTS</button>
+
+<div class="gallery">
+<div class="gallery-item"><img src="AURA! (1).jpeg"><div class="overlay-text">Project 1</div></div>
+<div class="gallery-item"><img src="Fast Food Flyer _ Banner Template _ EPS Free Download - Pikbest.jpeg"><div class="overlay-text">Project 2</div></div>
+<div class="gallery-item"><img src="pexels-sora-shimazaki-5926382.jpg"><div class="overlay-text">Project 3</div></div>
+<div class="gallery-item"><img src="Poster Design with mobile ( PicsArt app).jpeg"><div class="overlay-text">Project 4</div></div>
+<div class="gallery-item"><img src="Magazine ad design.jpeg"><div class="overlay-text">Project 5</div></div>
+<div class="gallery-item"><img src="Local Graphic Design Excellence Fowler _ Where Community Meets Creativity.jpeg"><div class="overlay-text">Project 6</div></div>
+<div class="gallery-item"><img src="Social Media Post Design.jpeg"><div class="overlay-text">Project 7</div></div>
+<div class="gallery-item"><img src="Typograph.jpeg"><div class="overlay-text">Project 8</div></div>
+<div class="gallery-item"><img src="pexels-fotios-photos-2010794.jpg"><div class="overlay-text">Project 9</div></div>
+<div class="gallery-item"><img src="Poster Black Magic Woman.jpeg"><div class="overlay-text">Project 10</div></div>
+<div class="gallery-item"><img src="TEC_NO A4 Poster design.jpeg"><div class="overlay-text">Project 9</div></div><div class="gallery-item"><img src="Flyer Design.jpeg"><div class="overlay-text">Project 9</div></div><div class="gallery-item"><img src="_Magazine ad design.jpeg"><div class="overlay-text">Project 9</div></div><div class="gallery-item"><img src="Vote for change campaign poster_1.png"><div class="overlay-text">Project 9</div></div><div class="gallery-item"><img src="pexels-canvastudio-3194523.jpg"><div class="overlay-text">Project 9</div></div><div class="gallery-item"><img src="Master Display Fonts in Typography Poster Design.jpeg"><div class="overlay-text">Project 9</div></div>
+</div>
+
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="me">
+<h1>ABOUT ME</h1>
+<p>Web Design</p>
+<h5>I am a passionate and detail-oriented web designer with strong skills in creating modern, responsive, and user-friendly websites. I specialize in building clean and structured layouts using HTML, CSS, and JavaScript, ensuring that every website I create is both visually appealing and highly functional. I focus on responsive design principles so that websites perform smoothly across desktops, tablets, and mobile devices. I pay close attention to typography, spacing, color balance, and overall user experience to ensure visitors enjoy seamless navigation. My goal in web design is not just to build websites, but to create digital experiences that communicate clearly, engage users effectively, and reflect professionalism.</h5>
+<div style="height:200px;border:2px dashed white;margin:20px 0;"><img src="68aa613db13accf414562a2ec1fd72d7.jpg" ></div>
+<p>Graphic Design</p>
+<h5>I possess creative and innovative graphic design skills that allow me to transform ideas into visually compelling designs. I have experience creating logos, posters, banners, social media graphics, and brand identity materials that capture attention and communicate strong messages. I understand the importance of color theory, typography, layout balance, and visual hierarchy in delivering impactful designs. My design approach combines creativity with strategy — ensuring that every piece I create is not only attractive but also purposeful and aligned with branding goals. I constantly explore new design trends and techniques to improve my creativity and produce fresh, modern visuals.</h5>
+<div style="height:200px;border:2px dashed white;margin:20px 0;"><img src="Flyer Design.jpeg" ></div>
+<p>Video Editing</p>
+<h5>🎬 Video Editing
+
+I am skilled in video editing, with the ability to turn raw footage into engaging and professional content. I focus on storytelling, smooth transitions, clean cuts, sound synchronization, and visual effects to create high-quality videos that capture audience attention. Whether it’s promotional videos, social media clips, tutorials, or creative projects, I ensure that each video is polished and visually dynamic. I pay attention to pacing, background music selection, text overlays, and color correction to enhance the overall viewing experience. My editing style aims to deliver clear messages while keeping the audience engaged from beginning to end.</h5>
+<h1></h1>
+<div style="height:200px;border:2px dashed white;margin:20px 0;"><img src="pexels-fotios-photos-2010794.jpg"></div>
+<p>App Design</p>
+<h5>📱 App Designing
+
+I have strong skills in app design, where I focus on creating intuitive, user-centered interfaces that are both functional and visually appealing. I understand the importance of user experience (UX) and user interface (UI) principles in designing applications that are easy to navigate and efficient to use. I pay close attention to layout structure, interactive elements, color consistency, and accessibility to ensure a smooth user journey. My approach to app design combines creativity with logical structure, allowing me to design applications that not only look modern but also provide meaningful solutions to users. I strive to design apps that are simple, engaging, and impactful.</h5>
+<div style="height:200px;border:2px dashed white;margin:20px 0;"><img src="7048b30c361e2f0418300d69d6faaca3.jpg" ></div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+ <div class="sc">
+<section id="services">
+    <div class="all">
+    <div class="sc">
+<h1>MY SERVICES</h1>
+    </div>
+<div class="services">
+<div class="service-item"><img src="Vote for change campaign poster_1.png"><a href="tel:+254706642406"><i class="fas fa-phone"></i></a></div>
+<div class="service-item"><img src="Flyer Design.jpeg"><a href="tel:+254706642406"><i class="fas fa-phone"></i></a></div>
+<div class="service-item"><img src="AURA!.jpeg"><a href="tel:+254706642406"><i class="fas fa-phone"></i></a></div>
+<div class="service-item"><img src="9ddce608f1350b327d38a3311de51ee5.jpg"><a href="tel:+254706642406"><i class="fas fa-phone"></i></a></div>
+<div class="service-item"><img src="Master Display Fonts in Typography Poster Design.jpeg"><a href="tel:+254706642406"><i class="fas fa-phone"></i></a></div>
+<div class="service-item"><img src="pexels-tima-miroshnichenko-5380664.jpg"><a href="tel:+254706642406"><i class="fas fa-phone"></i></a></div>
+<div class="service-item"><img src="Typograph.jpeg"><a href="tel:+254706642406"><i class="fas fa-phone"></i></a></div>
+<div class="service-item"><img src="e28b69059e5d6cf11e647b184dd072e7.jpg"><a href="tel:+254706642406"><i class="fas fa-phone"></i></a></div>
+<div class="service-item"><img src="pexels-sora-shimazaki-5926382.jpg"><a href="tel:+254706642406"><i class="fas fa-phone"></i></a></div>
+<div class="service-item"><img src="Magazine ad design.jpeg"><a href="tel:+254706642406"><i class="fas fa-phone"></i></a></div>
+<div class="service-item"><img src="Social Media Post Design.jpeg"><a href="tel:+254706642406"><i class="fas fa-phone"></i></a></div>
+<div class="service-item"><img src="TEC_NO A4 Poster design.jpeg"><a href="tel:+254706642406"><i class="fas fa-phone"></i></a></div>
+<div class="service-item"><img src="Poster Design with mobile ( PicsArt app).jpeg"><a href="tel:+254706642406"><i class="fas fa-phone"></i></a></div>
+<div class="service-item"><img src="Poster Black Magic Woman.jpeg"><a href="tel:+254706642406"><i class="fas fa-phone"></i></a></div>
+<div class="service-item"><img src="68aa613db13accf414562a2ec1fd72d7.jpg"><a href="tel:+254706642406"><i class="fas fa-phone"></i></a></div>
+<div class="service-item"><img src="7048b30c361e2f0418300d69d6faaca3.jpg"><a href="tel:+254706642406"><i class="fas fa-phone"></i></a></div>
+</div>
+    </div>
+</section>
+ 
+ 
+
+<!-- CONTACT -->
+<section id="contact">
+    <div class="con">
+<h1 style="text-align:center;margin-bottom:20px;">CONTACT ME</h1>
+
+<div class="contact-form">
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Your Email">
+<textarea rows="5" placeholder="Your Message"></textarea>
+<button class="btn">SEND MESSAGE</button>
+</div>
+
+<div class="social-icons">
+<a href="https://wa.me/254706642406"><i class="fab fa-whatsapp"></i></a>
+<a href="https://www.instagram.com/wayn.e337?utm_source=qr&igsh=MWFxNWNyamJxOWw2YQ=="><i class="fab fa-instagram"></i></a>
+<a href="https://vm.tiktok.com/ZS98J8LwEnBYd-P9yYa/"><i class="fab fa-tiktok"></i></a>
+<a href="https://x.com/BrianOdhia86858"><i class="fab fa-x-twitter"></i></a>
+</div>
+    </div>
+</section>
+<footer>
+
+<a href="tel:+254706642406" class="phone">
+<i class="fas fa-phone"></i>
+</a>
+</footer>
+
+<script>
+function toggleMenu(){
+document.getElementById("sidebar").classList.toggle("active");
+}
+
+function showPage(page){
+document.querySelectorAll("section").forEach(sec=>{
+sec.classList.remove("active");
+});
+document.getElementById(page).classList.add("active");
+toggleMenu();
+}
+
+/* SLIDER */
+let slides=document.querySelectorAll(".slide");
+let dots=document.querySelectorAll(".dots span");
+let index=0;
+
+function showSlide(i){
+slides.forEach(s=>s.classList.remove("active"));
+dots.forEach(d=>d.classList.remove("active"));
+slides[i].classList.add("active");
+dots[i].classList.add("active");
+index=i;
+}
+
+function currentSlide(i){ showSlide(i); }
+
+setInterval(()=>{
+index++;
+if(index>=slides.length){index=0;}
+showSlide(index);
+},10000);
+
+/* TYPING */
+let words=["Web Designing","App Designing","Graphic Designing","Video Editing"];
+let i=0,j=0,current="",isDeleting=false;
+
+function type(){
+if(i<words.length){
+if(!isDeleting && j<=words[i].length){
+current=words[i].substring(0,j++);
+}else if(isDeleting && j>=0){
+current=words[i].substring(0,j--);
+}
+if(j==words[i].length){isDeleting=true;}
+if(j==0 && isDeleting){isDeleting=false;i++;}
+document.getElementById("typing").textContent=current;
+}
+setTimeout(type,100);
+}
+type();
+</script>
+
+</body>
+</html>
